@@ -1,8 +1,8 @@
 """A truchet maze of quarter circles that slowly reshuffles, drawn with distance fields."""
-from pyshader import *
-from pyshader.stdlib.fragment.pattern import truchet
-from pyshader.stdlib.fragment.sdf import sd_circle, op_union, stroke_smooth
-from pyshader.stdlib.fragment.color import hsb_to_rgb
+from pyspirv import *
+from pyspirv.stdlib.fragment.pattern import truchet
+from pyspirv.stdlib.fragment.sdf import sd_circle, op_union, stroke_smooth
+from pyspirv.stdlib.fragment.color import hsb_to_rgb
 
 
 def main(uv: float2, time: float) -> float4:

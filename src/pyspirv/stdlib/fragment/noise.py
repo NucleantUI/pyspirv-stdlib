@@ -16,7 +16,7 @@ Credits:
 - `fbm`, `turbulence`, `ridge`: The Book of Shaders, ch. 13 "Fractal
   Brownian Motion" — https://thebookofshaders.com/13/
 """
-from pyshader import *
+from pyspirv import *
 from .random import random, random1, random2
 
 _mod289 = lambda x: x - floor(x * (1.0 / 289.0)) * 289.0

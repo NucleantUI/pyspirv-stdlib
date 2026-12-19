@@ -7,7 +7,7 @@ import pytest
 
 import cpu
 
-surface = cpu.load("pyshader.stdlib.fragment.surface")
+surface = cpu.load("pyspirv.stdlib.fragment.surface")
 F2, F3 = cpu.float2, cpu.float3
 UP = F3(0.0, 0.0, 1.0)
 

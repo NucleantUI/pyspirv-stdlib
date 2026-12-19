@@ -3,10 +3,10 @@ gold, brushed aluminum, copper and rust; rock, granite, marble and concrete;
 sand, wood, leather and fabric. Each is a beveled tile lit by the same
 orbiting light through the same shading model, so what tells them apart is
 the material alone. The glass tile bends the checkerboard behind it."""
-from pyshader import *
-from pyshader.stdlib.fragment import sdf, light, material
-from pyshader.stdlib.fragment.color import linear_to_srgb
-from pyshader.stdlib.fragment.surface import shade, shade_ambient
+from pyspirv import *
+from pyspirv.stdlib.fragment import sdf, light, material
+from pyspirv.stdlib.fragment.color import linear_to_srgb
+from pyspirv.stdlib.fragment.surface import shade, shade_ambient
 
 VIEW = float3(0.0, 0.0, 1.0)
 SUN = float3(3.2, 3.0, 2.8)

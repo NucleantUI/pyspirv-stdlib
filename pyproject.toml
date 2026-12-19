@@ -1,7 +1,7 @@
 [project]
-name = "pyshader-stdlib"
-version = "0.1.0"
-description = "PyShader's standard library: shaping, color, shapes, patterns, noise and vertex helpers, as PyShader modules"
+name = "pyspirv-stdlib"
+version = "0.0.1"
+description = "PySpirv's standard library: shaping, color, shapes, patterns, noise and vertex helpers, as PySpirv modules"
 readme = "README.md"
 authors = [
     { name = "psychowasp", email = "psychowaspx@gmail.com" }
@@ -9,28 +9,28 @@ authors = [
 requires-python = ">=3.13"
 license = "MIT"
 license-files = ["LICENSE", "CREDITS.md"]
-# The pyshader stubs are for the editor only: a shader project lists them
+# The pyspirv stubs are for the editor only: a shader project lists them
 # itself (see examples/), so the library adds no source of its own for them.
 dependencies = []
 
-# Declares `pyshader.stdlib` a PyShader module: the compiler imports from an
+# Declares `pyspirv.stdlib` a PySpirv module: the compiler imports from an
 # environment's site-packages only the modules listed here.
-[project.entry-points."pyshader.modules"]
-stdlib = "pyshader.stdlib"
+[project.entry-points."pyspirv.modules"]
+stdlib = "pyspirv.stdlib"
 
 [build-system]
 requires = ["uv_build>=0.12.7,<0.13.0"]
 build-backend = "uv_build"
 
-# Installs as `pyshader/stdlib/`, next to the pyshader stubs: no
-# `pyshader/__init__.py` of its own.
+# Installs as `pyspirv/stdlib/`, next to the pyspirv stubs: no
+# `pyspirv/__init__.py` of its own.
 [tool.uv.build-backend]
-module-name = "pyshader.stdlib"
+module-name = "pyspirv.stdlib"
 
 # The stubs for the editor; pytest, and wasmtime for the compiler the tests
-# run (pyshader_builder's, from the pyshader package).
+# run (pyspirv_builder's, from the pyspirv package).
 [dependency-groups]
-dev = ["pyshader", "pytest>=8", "wasmtime>=25"]
+dev = ["pyspirv", "pytest>=8", "wasmtime>=25"]
 
 # tests/cpu.py runs the library on the CPU; the tests import it by name.
 [tool.pytest.ini_options]
@@ -38,9 +38,9 @@ testpaths = ["tests"]
 pythonpath = ["tests"]
 
 [tool.uv.sources]
-pyshader = { git = "https://github.com/NucleantUI/PyShader" }
+pyspirv = { git = "https://github.com/NucleantUI/PySpirv" }
 
-# Installed non-editable (copied into site-packages, next to the pyshader
+# Installed non-editable (copied into site-packages, next to the pyspirv
 # stubs): any change to the sources reinstalls it on the next `uv sync`.
 [tool.uv]
 cache-keys = [{ file = "pyproject.toml" }, { file = "src/**/*.py" }]

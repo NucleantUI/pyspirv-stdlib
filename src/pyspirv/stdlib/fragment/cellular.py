@@ -13,7 +13,7 @@ Credits:
 - `voronoi`: Inigo Quilez, "Voronoi edges" —
   https://iquilezles.org/articles/voronoilines/ (MIT)
 """
-from pyshader import *
+from pyspirv import *
 from .random import random2
 
 TAU = 6.28318530718

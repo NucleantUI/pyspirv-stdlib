@@ -25,7 +25,7 @@ Credits:
 - Marble's veins as turbulent sine bands: Ken Perlin, "An Image Synthesizer"
   (SIGGRAPH 1985)
 """
-from pyshader import *
+from pyspirv import *
 from .surface import Surface, bump, blend, fresnel_schlick, shade
 from .noise import value_noise, fbm, turbulence, ridge
 from .cellular import cellular, cellular2, voronoi

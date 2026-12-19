@@ -11,7 +11,7 @@ Credits:
   https://www.flong.com/archive/texts/code/shapers_circ/ ,
   https://www.flong.com/archive/texts/code/shapers_bez/
 """
-from pyshader import *
+from pyspirv import *
 
 EPSILON = 0.00001
 

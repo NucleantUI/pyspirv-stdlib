@@ -8,7 +8,7 @@ import pytest
 
 import cpu
 
-light = cpu.load("pyshader.stdlib.fragment.light")
+light = cpu.load("pyspirv.stdlib.fragment.light")
 F, F3 = cpu.float2, cpu.float3
 
 

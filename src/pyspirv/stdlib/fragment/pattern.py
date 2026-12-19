@@ -7,7 +7,7 @@ Credits: The Book of Shaders, ch. 9 "Patterns" (tiles, bricks, rotated
 tiles) and ch. 10 "Random" (truchet), Patricio Gonzalez Vivo & Jen Lowe —
 https://thebookofshaders.com/09/ ; Truchet tiles after Sébastien Truchet (1704).
 """
-from pyshader import *
+from pyspirv import *
 from .matrix import rotate_around
 from .random import random
 

@@ -9,7 +9,7 @@ import pytest
 
 import cpu
 
-sdf = cpu.load("pyshader.stdlib.fragment.sdf")
+sdf = cpu.load("pyspirv.stdlib.fragment.sdf")
 F, F3 = cpu.float2, cpu.float3
 
 

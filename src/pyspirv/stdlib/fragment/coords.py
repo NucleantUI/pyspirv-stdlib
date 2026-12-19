@@ -3,7 +3,7 @@
 Credits: The Book of Shaders, ch. 7 "Shapes" (polar shapes), Patricio
 Gonzalez Vivo & Jen Lowe — https://thebookofshaders.com/07/
 """
-from pyshader import *
+from pyspirv import *
 
 
 def aspect(uv: float2, resolution: float2) -> float2:

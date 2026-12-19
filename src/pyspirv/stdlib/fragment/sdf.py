@@ -15,7 +15,7 @@ Credits:
 - `fill` / `stroke`: the way The Book of Shaders, ch. 7 "Shapes"
   (https://thebookofshaders.com/07/) turns a distance field into a mask
 """
-from pyshader import *
+from pyspirv import *
 
 
 def sd_circle(p: float2, r: float) -> float:

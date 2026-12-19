@@ -1,12 +1,12 @@
-# make a standard std lib for pyshader
+# make a standard std lib for pyspirv
 
 do sooo its gets added as 
-stdlib under pyshader
+stdlib under pyspirv
 soo it adds itself as extra content if installed
 
 and split in 2 sub levels
 
-# pyshader.stdlib.fragment.xxx
+# pyspirv.stdlib.fragment.xxx
 
 https://thebookofshaders.com/05/
 
@@ -27,7 +27,7 @@ https://thebookofshaders.com/12/
 https://github.com/patriciogonzalezvivo/lygia
 
 
-# pyshader.stdlib.vertex.xxx
+# pyspirv.stdlib.vertex.xxx
 
 some vertex helper functions also
 

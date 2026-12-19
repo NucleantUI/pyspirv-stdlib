@@ -1,7 +1,7 @@
-"""PyShader's builtins on the CPU, enough to run the library's functions in
+"""PySpirv's builtins on the CPU, enough to run the library's functions in
 plain Python and check their numbers.
 
-The `pyshader` package installed with the stubs only describes the API for
+The `pyspirv` package installed with the stubs only describes the API for
 editors; `load(module)` runs a library module against these implementations
 instead, with GLSL's rules: a negative square root or `acos` past ±1 gives NaN
 (the tests look for it), `mod` takes the sign of its divisor.
@@ -207,30 +207,30 @@ NAMES = {name: value for name, value in globals().items()
 
 
 def _structs(module: types.ModuleType) -> None:
-    """The module's classes as PyShader has them: plain structs, built positionally or by keyword."""
+    """The module's classes as PySpirv has them: plain structs, built positionally or by keyword."""
     for value in list(vars(module).values()):
         if isinstance(value, type) and value.__module__ == module.__name__ and "__dataclass_fields__" not in vars(value):
             dataclasses.dataclass(value)
 
 
 def load(module: str) -> types.ModuleType:
-    """A library module (`pyshader.stdlib.fragment.sdf`) run on these builtins,
+    """A library module (`pyspirv.stdlib.fragment.sdf`) run on these builtins,
     with the library modules it imports (`from .random import ...`) run the same way."""
-    shim = types.ModuleType("pyshader")
+    shim = types.ModuleType("pyspirv")
     shim.__dict__.update(NAMES)
     setattr(shim, "__all__", list(NAMES))
-    setattr(shim, "__path__", [str(SOURCES / "pyshader")])
-    saved = {name: m for name, m in sys.modules.items() if name == "pyshader" or name.startswith("pyshader.")}
+    setattr(shim, "__path__", [str(SOURCES / "pyspirv")])
+    saved = {name: m for name, m in sys.modules.items() if name == "pyspirv" or name.startswith("pyspirv.")}
     for name in saved:
         del sys.modules[name]
-    sys.modules["pyshader"] = shim
+    sys.modules["pyspirv"] = shim
     try:
         loaded = importlib.import_module(module)
         for name, m in list(sys.modules.items()):
-            if name.startswith("pyshader.stdlib"):
+            if name.startswith("pyspirv.stdlib"):
                 _structs(m)
         return loaded
     finally:
-        for name in [n for n in sys.modules if n == "pyshader" or n.startswith("pyshader.")]:
+        for name in [n for n in sys.modules if n == "pyspirv" or n.startswith("pyspirv.")]:
             del sys.modules[name]
         sys.modules.update(saved)

@@ -4,7 +4,7 @@ Mix the result with `base` by an opacity to fade a layer: `mix(base, screen(base
 Credits: the separable blend modes of the W3C "Compositing and Blending
 Level 1" specification — https://www.w3.org/TR/compositing-1/#blending
 """
-from pyshader import *
+from pyspirv import *
 
 
 def multiply(base: float3, top: float3) -> float3:

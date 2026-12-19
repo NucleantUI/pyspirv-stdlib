@@ -8,7 +8,7 @@ Credits:
 - in the closed forms of Warren Moore's AHEasing —
   https://github.com/warrenm/AHEasing
 """
-from pyshader import *
+from pyspirv import *
 
 HALF_PI = PI * 0.5
 

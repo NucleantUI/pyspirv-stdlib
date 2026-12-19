@@ -5,7 +5,7 @@ import pytest
 
 import cpu
 
-material = cpu.load("pyshader.stdlib.fragment.material")
+material = cpu.load("pyspirv.stdlib.fragment.material")
 F2, F3, F4 = cpu.float2, cpu.float3, cpu.float4
 UP = F3(0.0, 0.0, 1.0)
 TILTED = cpu.normalize(F3(0.4, -0.2, 1.0))

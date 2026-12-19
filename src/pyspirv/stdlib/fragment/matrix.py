@@ -6,7 +6,7 @@
 Credits: The Book of Shaders, ch. 8 "2D Matrices", Patricio Gonzalez Vivo &
 Jen Lowe — https://thebookofshaders.com/08/
 """
-from pyshader import *
+from pyspirv import *
 
 
 def rotate2d(angle: float) -> float2x2:

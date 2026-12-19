@@ -1,6 +1,6 @@
 """Every public function of `sdf`, `light`, `surface` and `material` compiles, called from a shader, for Vulkan
-(SPIR-V) and for OpenGL ES 2, through PyShader's compiler (pyshader_builder's
-WebAssembly build; PYSHADER_WASM points at another). Where spirv-val and
+(SPIR-V) and for OpenGL ES 2, through PySpirv's compiler (pyspirv_builder's
+WebAssembly build; PYSPIRV_WASM points at another). Where spirv-val and
 glslangValidator are installed, what it writes is validated too."""
 
 import ast
@@ -9,10 +9,10 @@ import subprocess
 from pathlib import Path
 
 import pytest
-from pyshader_builder._compiler import Compiler
+from pyspirv_builder._compiler import Compiler
 
 SOURCES = Path(__file__).resolve().parent.parent / "src"
-FRAGMENT = SOURCES / "pyshader" / "stdlib" / "fragment"
+FRAGMENT = SOURCES / "pyspirv" / "stdlib" / "fragment"
 MODULES = ["sdf", "light", "surface", "material"]
 
 # A value of each parameter type, read at run time so nothing folds away.
@@ -32,9 +32,9 @@ RESULTS = {"float": "float4(r)", "float2": "float4(r, 0.0, 1.0)", "float3": "flo
            "Surface": "float4(r.albedo * r.roughness + r.normal * r.metallic, r.specular)"}
 
 SHADER = """\
-from pyshader import *
-import pyshader.stdlib.fragment.{module} as lib
-import pyshader.stdlib.fragment.surface as surf
+from pyspirv import *
+import pyspirv.stdlib.fragment.{module} as lib
+import pyspirv.stdlib.fragment.surface as surf
 
 CORNERS2 = [float2(-0.5, -0.4), float2(0.5, -0.4), float2(0.0, 0.5)]
 CORNERS3 = [float3(-0.5, -0.4, 0.0), float3(0.5, -0.4, 0.5), float3(0.0, 0.5, -0.3)]
@@ -50,7 +50,7 @@ def main(uv: float2, time: float{textures}) -> float4:
 def library() -> dict[str, str]:
     """The library's modules by dotted name, as the compiler imports them."""
     modules = {}
-    for path in sorted((SOURCES / "pyshader" / "stdlib").rglob("*.py")):
+    for path in sorted((SOURCES / "pyspirv" / "stdlib").rglob("*.py")):
         parts = path.relative_to(SOURCES).with_suffix("").parts
         if parts[-1] == "__init__":
             parts = parts[:-1]
