@@ -1,0 +1,60 @@
+# Builds pyspirv-stdlib (sdist and wheel) and publishes it to PyPI. PyPI
+# takes it by trusted publishing: it trusts this workflow file,
+# pypi-release.yml of NucleantUI/pyspirv-stdlib, so no token is stored.
+# Runs when a release is published; run it by hand with a tag to upload a
+# release PyPI does not have yet.
+
+name: PyPI release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish (e.g. 0.0.1)
+        required: true
+
+permissions:
+  contents: read
+  # PyPI's trusted publishing.
+  id-token: write
+
+concurrency:
+  group: pypi-release-${{ inputs.tag || github.event.release.tag_name }}
+  cancel-in-progress: true
+
+env:
+  TAG: ${{ inputs.tag || github.event.release.tag_name }}
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG }}
+
+      # The package's version is the release's.
+      - name: Check the version
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' pyproject.toml)
+          if [ "$version" != "$TAG" ]; then
+            echo "::error file=pyproject.toml::version is $version, the release tag is $TAG"
+            exit 1
+          fi
+
+      # setup-uv publishes immutable releases without a moving major tag.
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          python-version: "3.13"
+
+      - name: Build the sdist and the wheel
+        run: |
+          uv build --out-dir dist
+          ls -l dist
+
+      # Files PyPI already has (a run by hand for a release that was
+      # uploaded) are skipped, not an error.
+      - name: Publish to PyPI
+        run: uv publish --trusted-publishing always --check-url https://pypi.org/simple/ dist/*

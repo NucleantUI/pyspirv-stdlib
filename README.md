@@ -25,12 +25,11 @@ dependencies = ["pyspirv", "pyspirv-stdlib"]
 
 [tool.uv.sources]
 pyspirv = { git = "https://github.com/NucleantUI/PySpirv" }
-pyspirv-stdlib = { git = "https://github.com/NucleantUI/pyspirv-stdlib", branch = "master" }
 ```
 
-then `uv sync`. Installed this way (not editable), the library lands in the
-stubs' `pyspirv/` folder as `pyspirv/stdlib/`, where the compiler and the
-editor both find it.
+then `uv sync`: `pyspirv-stdlib` comes from PyPI. Installed this way (not
+editable), the library lands in the stubs' `pyspirv/` folder as
+`pyspirv/stdlib/`, where the compiler and the editor both find it.
 
 The package declares `pyspirv.stdlib` under the `pyspirv.modules` entry
 point. That entry point is how the compiler knows the package may be
