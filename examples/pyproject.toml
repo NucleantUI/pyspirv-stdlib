@@ -11,5 +11,4 @@ dependencies = ["pyspirv", "pyspirv-stdlib"]
 package = false
 
 [tool.uv.sources]
-pyspirv = { git = "https://github.com/NucleantUI/PySpirv" }
 pyspirv-stdlib = { path = ".." }

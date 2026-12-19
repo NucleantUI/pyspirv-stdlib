@@ -37,9 +37,6 @@ dev = ["pyspirv", "pytest>=8", "wasmtime>=25"]
 testpaths = ["tests"]
 pythonpath = ["tests"]
 
-[tool.uv.sources]
-pyspirv = { git = "https://github.com/NucleantUI/PySpirv" }
-
 # Installed non-editable (copied into site-packages, next to the pyspirv
 # stubs): any change to the sources reinstalls it on the next `uv sync`.
 [tool.uv]

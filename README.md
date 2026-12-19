@@ -22,12 +22,9 @@ In a shader project managed by uv, next to the `pyspirv` stubs:
 ```toml title="pyproject.toml"
 [project]
 dependencies = ["pyspirv", "pyspirv-stdlib"]
-
-[tool.uv.sources]
-pyspirv = { git = "https://github.com/NucleantUI/PySpirv" }
 ```
 
-then `uv sync`: `pyspirv-stdlib` comes from PyPI. Installed this way (not
+then `uv sync`: both come from PyPI. Installed this way (not
 editable), the library lands in the stubs' `pyspirv/` folder as
 `pyspirv/stdlib/`, where the compiler and the editor both find it.
 
