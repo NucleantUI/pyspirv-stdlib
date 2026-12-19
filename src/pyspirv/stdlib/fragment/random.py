@@ -13,7 +13,7 @@ Credits:
 - `hash11` ... `hash33`: Dave Hoskins, "Hash without Sine" —
   https://www.shadertoy.com/view/4djSRW (MIT License, Copyright (c) 2014 David Hoskins)
 """
-from pyshader import *
+from pyspirv import *
 
 
 def random1(x: float) -> float:

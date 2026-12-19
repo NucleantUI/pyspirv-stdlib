@@ -10,7 +10,7 @@ Credits: the standard matrix forms, as in Song Ho Ahn's "OpenGL Projection
 Matrix" (http://www.songho.ca/opengl/gl_projectionmatrix.html), adapted to
 depth 0..1; the axis-angle rotation is Rodrigues' rotation formula.
 """
-from pyshader import *
+from pyspirv import *
 
 UP = float3(0.0, 1.0, 0.0)
 

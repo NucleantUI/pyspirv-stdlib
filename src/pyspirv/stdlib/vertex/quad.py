@@ -7,7 +7,7 @@ quad (two triangles) and take each corner from its index.
 
 Credits: the common two-triangle quad; nothing borrowed.
 """
-from pyshader import *
+from pyspirv import *
 
 # Two counter-clockwise triangles covering -1..1.
 QUAD = [

@@ -1,8 +1,8 @@
-"""PyShader's standard library: PyShader modules for shader code.
+"""PySpirv's standard library: PySpirv modules for shader code.
 
-    from pyshader.stdlib.fragment.noise import simplex_noise
-    from pyshader.stdlib.fragment import shapes      # shapes.circle(...)
-    import pyshader.stdlib.vertex.transform as transform
+    from pyspirv.stdlib.fragment.noise import simplex_noise
+    from pyspirv.stdlib.fragment import shapes      # shapes.circle(...)
+    import pyspirv.stdlib.vertex.transform as transform
 
 Two levels: `fragment` (per-pixel helpers: shaping, color, shapes, matrices,
 patterns, random, noise, cellular noise) and `vertex` (transforms, quads,

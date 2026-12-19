@@ -8,7 +8,7 @@ Credits: The Book of Shaders, ch. 7 "Shapes", Patricio Gonzalez Vivo &
 Jen Lowe — https://thebookofshaders.com/07/ ; the shapes from `sdf`, after
 Inigo Quilez.
 """
-from pyshader import *
+from pyspirv import *
 from .sdf import (sd_rounded_box, sd_ellipse, sd_equilateral_triangle, sd_hexagon,
                   sd_star, sd_heart, sd_moon, sd_vesica, sd_egg, sd_pie, fill_smooth)
 

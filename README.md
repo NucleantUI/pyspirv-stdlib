@@ -1,14 +1,14 @@
-# pyshader-stdlib
+# pyspirv-stdlib
 
-PyShader's standard library: ready-made shader functions written in
-PyShader, imported like any other PyShader module. Once installed, it sits
-under `pyshader` as `pyshader.stdlib`. Only the functions a shader actually
+PySpirv's standard library: ready-made shader functions written in
+PySpirv, imported like any other PySpirv module. Once installed, it sits
+under `pyspirv` as `pyspirv.stdlib`. Only the functions a shader actually
 uses are compiled into its SPIR-V.
 
 ```py
-from pyshader import *
-from pyshader.stdlib.fragment.noise import fbm
-from pyshader.stdlib.fragment import color          # color.palette(...)
+from pyspirv import *
+from pyspirv.stdlib.fragment.noise import fbm
+from pyspirv.stdlib.fragment import color          # color.palette(...)
 
 def main(uv: float2, time: float) -> float4:
     n = fbm(uv * 4.0 + time * 0.1, 5)
@@ -17,26 +17,26 @@ def main(uv: float2, time: float) -> float4:
 
 ## Install
 
-In a shader project managed by uv, next to the `pyshader` stubs:
+In a shader project managed by uv, next to the `pyspirv` stubs:
 
 ```toml title="pyproject.toml"
 [project]
-dependencies = ["pyshader", "pyshader-stdlib"]
+dependencies = ["pyspirv", "pyspirv-stdlib"]
 
 [tool.uv.sources]
-pyshader = { git = "https://github.com/NucleantUI/PyShader" }
-pyshader-stdlib = { git = "https://github.com/NucleantUI/pyshader-stdlib", branch = "master" }
+pyspirv = { git = "https://github.com/NucleantUI/PySpirv" }
+pyspirv-stdlib = { git = "https://github.com/NucleantUI/pyspirv-stdlib", branch = "master" }
 ```
 
 then `uv sync`. Installed this way (not editable), the library lands in the
-stubs' `pyshader/` folder as `pyshader/stdlib/`, where the compiler and the
+stubs' `pyspirv/` folder as `pyspirv/stdlib/`, where the compiler and the
 editor both find it.
 
-The package declares `pyshader.stdlib` under the `pyshader.modules` entry
+The package declares `pyspirv.stdlib` under the `pyspirv.modules` entry
 point. That entry point is how the compiler knows the package may be
 imported from the environment's site-packages.
 
-## `pyshader.stdlib.fragment`
+## `pyspirv.stdlib.fragment`
 
 | Module | What's in it |
 |---|---|
@@ -56,7 +56,7 @@ imported from the environment's site-packages.
 | `noise` | `value_noise1`, `value_noise`, `gradient_noise`, `simplex_noise`, `simplex_noise3`, `fbm`, `turbulence`, `ridge` |
 | `cellular` | `cellular`, `cellular2` (F1 and F2), `voronoi` (distance to the border); each takes `time` to move its points |
 
-## `pyshader.stdlib.vertex`
+## `pyspirv.stdlib.vertex`
 
 | Module | What's in it |
 |---|---|
@@ -70,7 +70,7 @@ Projections are right-handed and produce y-up clip space with depth 0..1.
 ## Examples
 
 `examples/` has whole shaders built on the library. It is a uv project of its
-own: `uv sync` there installs `pyshader` and `pyshader-stdlib` into its
+own: `uv sync` there installs `pyspirv` and `pyspirv-stdlib` into its
 `.venv`, not editable, the way any shader project gets them. After a change
 to the library, `uv sync` installs it again.
 

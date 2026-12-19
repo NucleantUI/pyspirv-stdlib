@@ -32,7 +32,7 @@ Credits:
 - `sphere_normal` and the shading with it: the lit ball of "Rotating Sphere"
   (https://www.shadertoy.com/view/4sj3zy); Blinn-Phong; Schlick's Fresnel
 """
-from pyshader import *
+from pyspirv import *
 from .random import hash11
 
 

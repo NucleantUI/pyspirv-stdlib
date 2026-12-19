@@ -11,7 +11,7 @@ Credits:
   (BT.601 coefficients)
 - sRGB transfer: IEC 61966-2-1; luminance: ITU-R BT.709
 """
-from pyshader import *
+from pyspirv import *
 
 _K = float4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0)
 

@@ -29,7 +29,7 @@ Credits:
   metallic / roughness parameterization of Burley, "Physically Based Shading
   at Disney" (SIGGRAPH 2012)
 """
-from pyshader import *
+from pyspirv import *
 
 
 class Surface:

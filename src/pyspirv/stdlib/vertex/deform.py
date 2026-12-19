@@ -5,7 +5,7 @@ Credits: the classic vertex deformations of Alan H. Barr, "Global and Local
 Deformations of Solid Primitives" (SIGGRAPH 1984) — twist and bend; waves
 are a sine displacement.
 """
-from pyshader import *
+from pyspirv import *
 
 
 def wave(p: float3, time: float, amplitude: float, frequency: float, speed: float) -> float3:

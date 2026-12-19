@@ -2,10 +2,10 @@
 
 Draw 6 vertices per instance, 64 instances.
 """
-from pyshader import *
-from pyshader.stdlib.vertex.quad import quad_corner, grid_position
-from pyshader.stdlib.vertex.transform import perspective, look_at, rotate, translate, UP
-from pyshader.stdlib.fragment.sdf import sd_rounded_box, fill_smooth
+from pyspirv import *
+from pyspirv.stdlib.vertex.quad import quad_corner, grid_position
+from pyspirv.stdlib.vertex.transform import perspective, look_at, rotate, translate, UP
+from pyspirv.stdlib.fragment.sdf import sd_rounded_box, fill_smooth
 
 
 class Tile:

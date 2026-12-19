@@ -1,9 +1,9 @@
 """Drifting clouds at sunset: fBm noise, a cosine palette and an easing curve."""
-from pyshader import *
-from pyshader.stdlib.fragment.noise import fbm, simplex_noise3
-from pyshader.stdlib.fragment.color import palette
-from pyshader.stdlib.fragment.coords import centered
-from pyshader.stdlib.fragment import easing
+from pyspirv import *
+from pyspirv.stdlib.fragment.noise import fbm, simplex_noise3
+from pyspirv.stdlib.fragment.color import palette
+from pyspirv.stdlib.fragment.coords import centered
+from pyspirv.stdlib.fragment import easing
 
 
 def main(uv: float2, time: float, resolution: float2) -> float4:

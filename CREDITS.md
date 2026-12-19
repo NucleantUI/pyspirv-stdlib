@@ -1,6 +1,6 @@
 # Credits
 
-pyshader-stdlib writes these techniques in PyShader. Each module's docstring
+pyspirv-stdlib writes these techniques in PySpirv. Each module's docstring
 names its sources; this file collects them.
 
 ## The Book of Shaders
@@ -66,7 +66,7 @@ arc without turning the point into the arc's frame.
 
 ## Light, glow and shadow
 
-`light` gathers techniques from these, each written anew in PyShader:
+`light` gathers techniques from these, each written anew in PySpirv:
 
 - "2D signed distance" on Shadertoy (https://www.shadertoy.com/view/4dfXDn):
   2D lights with a range falloff, soft shadows marched through a distance

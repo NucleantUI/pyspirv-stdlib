@@ -6,7 +6,7 @@ import ast
 from pathlib import Path
 
 import pytest
-from pyshader_builder._compiler import Compiler
+from pyspirv_builder._compiler import Compiler
 
 from test_compile import library, validate
 

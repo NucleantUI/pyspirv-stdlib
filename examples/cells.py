@@ -1,7 +1,7 @@
 """Moving Voronoi cells with glowing borders, each cell its own color."""
-from pyshader import *
-import pyshader.stdlib.fragment.cellular as cellular
-import pyshader.stdlib.fragment.random as random
+from pyspirv import *
+import pyspirv.stdlib.fragment.cellular as cellular
+import pyspirv.stdlib.fragment.random as random
 
 
 def main(uv: float2, time: float) -> float4:

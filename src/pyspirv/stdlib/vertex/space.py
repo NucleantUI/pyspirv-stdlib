@@ -7,7 +7,7 @@ Credits: the standard viewport mapping; `billboard` reads the camera's
 right and up axes from the view matrix's rows, the usual way to face a
 quad to the camera.
 """
-from pyshader import *
+from pyspirv import *
 
 
 def pixel_to_clip(pixel: float2, resolution: float2) -> float2:
